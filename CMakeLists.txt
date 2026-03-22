@@ -1,7 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
 project(csv_viewer C)
 
-add_executable(csv_viewer WIN32 main.c)
+add_executable(csv_viewer WIN32
+    main.c
+    app.rc
+)
 target_link_libraries(csv_viewer PRIVATE comdlg32 shell32 user32 gdi32)
 
 if (MSVC)

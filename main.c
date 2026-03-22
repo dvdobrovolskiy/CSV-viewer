@@ -12,6 +12,8 @@
 #include <string.h>
 #include <wchar.h>
 
+#include "resource.h"
+
 #define APP_CLASS_NAME L"CsvViewerWindowClass"
 #define APP_TITLE_BASE L"CSV Viewer"
 #define MAX_STATUS_TEXT 512
@@ -1062,6 +1064,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE prev_instance, PWSTR cmd_line,
     wc.style = CS_DBLCLKS;
     wc.hCursor = LoadCursorW(NULL, IDC_ARROW);
     wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+    wc.hIcon = (HICON)LoadImageW(instance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON, 32, 32, LR_DEFAULTCOLOR);
 
     if (!RegisterClassW(&wc)) {
         DeleteObject(app.font);
@@ -1083,6 +1086,15 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE prev_instance, PWSTR cmd_line,
     if (!hwnd) {
         DeleteObject(app.font);
         return 1;
+    }
+
+    HICON large_icon = (HICON)LoadImageW(instance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON, 32, 32, LR_DEFAULTCOLOR);
+    HICON small_icon = (HICON)LoadImageW(instance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR);
+    if (large_icon) {
+        SendMessageW(hwnd, WM_SETICON, ICON_BIG, (LPARAM)large_icon);
+    }
+    if (small_icon) {
+        SendMessageW(hwnd, WM_SETICON, ICON_SMALL, (LPARAM)small_icon);
     }
 
     HMENU menu = CreateMenu();
